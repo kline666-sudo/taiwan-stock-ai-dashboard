@@ -1,0 +1,1 @@
+{"description":"台灣股市 AI 智慧分析系統（第一階段：示意資料介面）","name":"taiwan-stock-ai-dashboard","private":true,"scripts":{"build:preview":"node scripts/build-preview.mjs","start":"python3 -m http.server 8080","test":"node tests/smoke.test.mjs"},"version":"0.1.0"}

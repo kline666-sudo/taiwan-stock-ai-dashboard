@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>台灣股市 AI 智慧分析系統</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>台灣股市 <span>AI</span> 智慧分析系統</h1>
+  <div class="sub">交易日期：<span id="tradeDateLabel">示意日期</span>　｜　資料更新時間：尚未串接（示意）<br>整體市場分析，不包含個股分析</div></div>
+  <label class="note">日期選擇（示意）<br><input type="date" id="datePick"></label>
+</header>
+<div class="demo">⚠ 第一階段視覺介面：以下全部為「示意資料」，非即時行情、非投資建議。資料串接將於後續階段進行。</div>
+
+<!-- A 大盤總覽 / 首頁 -->
+<section class="page active" id="page-overview">
+  <h2>台灣大盤行情總覽 <small>示意資料</small></h2>
+  <div class="grid">
+    <div class="card"><div class="label">加權指數</div><div class="big">28,888.88</div><div class="up">▲ 188.88（+0.66%）</div></div>
+    <div class="card"><div class="label">櫃買指數</div><div class="big">288.88</div><div class="up">▲ +0.88%</div></div>
+    <div class="card"><div class="label">上市成交金額</div><div class="big">4,888 億</div><div class="note">示意</div></div>
+    <div class="card"><div class="label">上櫃成交金額</div><div class="big">1,288 億</div><div class="note">示意</div></div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <div class="label">加權指數趨勢（示意）</div>
+    <div class="btns"><button class="seg on" data-range="day">當日</button><button class="seg" data-range="d5">近5日</button><button class="seg" data-range="d20">近20日</button></div>
+    <svg class="chart" viewBox="0 0 640 220" role="img" aria-label="示意趨勢圖">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".45"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="#1d3f6e"><line x1="0" y1="55" x2="640" y2="55"/><line x1="0" y1="110" x2="640" y2="110"/><line x1="0" y1="165" x2="640" y2="165"/></g>
+      <polygon id="trendArea" fill="url(#g1)" points=""/>
+      <polyline id="trendLine" fill="none" stroke="#ff4d5e" stroke-width="3" stroke-linejoin="round" points=""/>
+    </svg>
+    <div class="note" id="trendNote">當日示意走勢</div>
+  </div>
+
+  <h2>三大法人資金監控</h2>
+  <div class="grid3">
+    <div class="card"><div class="label">外資買賣超</div><div class="mid up">+188.8 億</div><div class="note">連續買超 3 天（示意）</div></div>
+    <div class="card"><div class="label">投信買賣超</div><div class="mid up">+28.8 億</div><div class="note">示意</div></div>
+    <div class="card"><div class="label">自營商買賣超</div><div class="mid down">−18.8 億</div><div class="note">示意</div></div>
+  </div>
+
+  <h2>外資期貨未平倉</h2>
+  <div class="grid">
+    <div class="card"><div class="label">外資台指期淨部位</div><div class="mid up">淨多單 18,888 口</div><div class="note">示意</div></div>
+    <div class="card"><div class="label">期現價差</div><div class="mid flat">+28 點</div><div class="note">示意</div></div>
+  </div>
+
+  <h2>AI 預測準確率</h2>
+  <div class="card"><span class="label">近20日方向命中率（示意）</span><div class="big gold">68%</div><div class="note">累積樣本數：示意。正式上線後保留原始預測，不得事後修改。</div></div>
+
+  <h2>產業資金輪動排行</h2>
+  <div class="card">
+    <div class="bar-row"><span>半導體</span><div class="track"><div class="fill" style="width:92%;background:var(--red)"></div></div><b class="up">+2.88%</b></div>
+    <div class="bar-row"><span>AI 伺服器</span><div class="track"><div class="fill" style="width:78%;background:var(--red)"></div></div><b class="up">+2.28%</b></div>
+    <div class="bar-row"><span>散熱</span><div class="track"><div class="fill" style="width:60%;background:var(--red)"></div></div><b class="up">+1.68%</b></div>
+    <div class="bar-row"><span>金融</span><div class="track"><div class="fill" style="width:34%;background:var(--green)"></div></div><b class="down">−0.48%</b></div>
+  </div>
+
+  <h2>市場風險警示</h2>
+  <div class="card alert"><b class="gold">● 中度風險（示意）</b><div class="note">觸發原因／數據依據／日期／AI 說明將於 AI 模組完整呈現。</div></div>
+
+  <h2>市場整體統計</h2>
+  <div class="grid4">
+    <div class="card"><div class="label">上漲家數</div><div class="mid up">888</div></div>
+    <div class="card"><div class="label">下跌家數</div><div class="mid down">588</div></div>
+    <div class="card"><div class="label">平盤家數</div><div class="mid flat">88</div></div>
+    <div class="card"><div class="label">漲停／跌停</div><div class="mid"><span class="up">28</span>／<span class="down">3</span></div></div>
+    <div class="card"><div class="label">台指期夜盤</div><div class="mid up">+0.38%</div></div>
+    <div class="card"><div class="label">道瓊指數</div><div class="mid up">+0.28%</div></div>
+    <div class="card"><div class="label">NASDAQ</div><div class="mid up">+0.68%</div></div>
+    <div class="card"><div class="label">S&amp;P 500／費半</div><div class="mid up">+0.48%／+1.28%</div></div>
+  </div>
+  <p class="note">以上皆為示意數字。正式版每欄標示資料日期、更新時間與即時／延遲／收盤／盤後狀態。</p>
+</section>
+
+<!-- B 法人籌碼 -->
+<section class="page" id="page-institutional">
+  <h2>三大法人資金監控 <small>示意資料</small></h2>
+  <div class="grid">
+    <div class="card"><div class="label">外資</div><div class="big up">+188.8 億</div><div class="note">連續買超 3 天</div></div>
+    <div class="card"><div class="label">投信</div><div class="big up">+28.8 億</div></div>
+    <div class="card"><div class="label">自營商</div><div class="big down">−18.8 億</div></div>
+    <div class="card"><div class="label">三大法人合計</div><div class="big up">+198.8 億</div></div>
+    <div class="card"><div class="label">法人5日累積</div><div class="mid up">+588.8 億</div></div>
+    <div class="card"><div class="label">法人20日累積</div><div class="mid up">+1,288.8 億</div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><div class="label">三大法人每日買賣超（示意柱狀圖）</div>
+    <svg class="chart" viewBox="0 0 640 240"><line x1="0" y1="120" x2="640" y2="120" stroke="#3a5f96"/>
+    <g><rect x="60" y="40" width="52" height="80" rx="6" fill="#ff4d5e"/><rect x="150" y="120" width="52" height="55" rx="6" fill="#22c98d"/><rect x="240" y="65" width="52" height="55" rx="6" fill="#ff4d5e"/><rect x="330" y="30" width="52" height="90" rx="6" fill="#ff4d5e"/><rect x="420" y="120" width="52" height="40" rx="6" fill="#22c98d"/><rect x="510" y="50" width="52" height="70" rx="6" fill="#ff4d5e"/></g></svg>
+    <div class="note">紅＝買超、綠＝賣超（示意）</div></div>
+  <div class="card" style="margin-top:10px"><div class="label">法人累積買賣超／外資與投信方向比較（示意折線）</div>
+    <svg class="chart" viewBox="0 0 640 220"><g stroke="#1d3f6e"><line x1="0" y1="55" x2="640" y2="55"/><line x1="0" y1="110" x2="640" y2="110"/><line x1="0" y1="165" x2="640" y2="165"/></g>
+    <polyline fill="none" stroke="#f5a623" stroke-width="3" points="0,180 90,160 180,168 270,125 360,105 450,82 540,60 640,42"/>
+    <polyline fill="none" stroke="#6db3ff" stroke-width="3" points="0,190 90,182 180,175 270,160 360,150 450,138 540,128 640,118"/></svg>
+    <span class="chip">橘金：外資累積</span><span class="chip">藍：投信累積</span></div>
+</section>
+
+<!-- C 期貨監控 -->
+<section class="page" id="page-futures">
+  <h2>期貨與選擇權籌碼 <small>示意資料</small></h2>
+  <div class="grid">
+    <div class="card"><div class="label">外資台指期淨多單</div><div class="big up">18,888 口</div><div class="note">淨空單以負值呈現（示意）</div></div>
+    <div class="card"><div class="label">外資未平倉口數</div><div class="big">88,888 口</div></div>
+    <div class="card"><div class="label">投信期貨部位</div><div class="mid up">淨多 8,888 口</div></div>
+    <div class="card"><div class="label">自營商期貨部位</div><div class="mid down">淨空 3,888 口</div></div>
+    <div class="card"><div class="label">三大法人期貨部位</div><div class="mid up">淨多 23,888 口</div></div>
+    <div class="card"><div class="label">台指期現貨價差</div><div class="mid flat">+28 點</div></div>
+    <div class="card"><div class="label">Put/Call Ratio</div><div class="mid gold">0.88</div></div>
+    <div class="card"><div class="label">最大未平倉履約價</div><div class="mid">Call 29,000／Put 28,000</div><div class="note">示意</div></div>
+  </div>
+  <h2>現貨與期貨背離監控</h2>
+  <div class="card alert green"><b class="down">● 目前無背離（示意）</b>
+  <div class="note">現貨與期貨籌碼方向一致。當方向不一致時，此處顯示警示、觸發原因與數據依據。</div></div>
+</section>
+
+<!-- D 產業輪動 -->
+<section class="page" id="page-industry">
+  <h2>產業資金輪動 <small>產業群組為單位・示意資料・不呈現個股推薦</small></h2>
+  <div class="heat">
+    <div class="h-up2">半導體<small>+2.88%</small></div><div class="h-up2">AI 伺服器<small>+2.28%</small></div>
+    <div class="h-up1">PCB<small>+1.28%</small></div><div class="h-up1">記憶體<small>+0.98%</small></div>
+    <div class="h-up1">散熱<small>+1.68%</small></div><div class="h-up1">電子零組件<small>+0.68%</small></div>
+    <div class="h-dn1">金融<small>−0.48%</small></div><div class="h-dn2">傳統產業<small>−0.88%</small></div>
+  </div>
+  <div class="btns"><button class="seg on" data-industry-sort="change">依漲跌幅排序</button><button class="seg" data-industry-sort="amount">依成交金額排序</button></div>
+  <div class="card scroll"><table id="industryTable">
+    <tr><th>產業</th><th>漲跌幅</th><th>成交金額</th><th>金額增幅</th><th>5日</th><th>20日</th></tr>
+    <tr data-change="2.88" data-amount="1888"><td>半導體</td><td class="up">+2.88%</td><td>1,888 億</td><td class="up">+28%</td><td class="up">+5.8%</td><td class="up">+12.8%</td></tr>
+    <tr data-change="2.28" data-amount="888"><td>AI 伺服器</td><td class="up">+2.28%</td><td>888 億</td><td class="up">+22%</td><td class="up">+4.8%</td><td class="up">+10.8%</td></tr>
+    <tr data-change="1.68" data-amount="288"><td>散熱</td><td class="up">+1.68%</td><td>288 億</td><td class="up">+18%</td><td class="up">+3.8%</td><td class="up">+8.8%</td></tr>
+    <tr data-change="-0.48" data-amount="388"><td>金融</td><td class="down">−0.48%</td><td>388 億</td><td class="down">−8%</td><td class="down">−1.8%</td><td class="up">+2.8%</td></tr>
+  </table><div class="note">示意排行；正式版含資金流入／流出趨勢與流入前五名。</div></div>
+</section>
+
+<!-- E AI 分析 -->
+<section class="page" id="page-ai">
+  <h2>AI 市場預測與風險警示 <small>示意資料</small></h2>
+  <div class="grid">
+    <div class="card"><div class="label">隔日大盤方向預測</div><div class="big gold">偏多</div><div class="note">示意判斷</div></div>
+    <div class="card"><div class="label">隔日預測區間</div><div class="big gold">28,688–29,088</div><div class="note">示意區間</div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><div class="label">市場多空強度（示意）</div>
+    <div class="meter"><i></i></div><div class="note">偏空 ←→ 偏多；目前示意位置 68</div></div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="card"><div class="label">資金流向判斷</div><div class="mid gold">流入電子產業</div></div>
+    <div class="card"><div class="label">產業輪動方向</div><div class="mid gold">半導體／AI 伺服器</div></div>
+    <div class="card"><div class="label">市場風險評估</div><div class="mid gold">中度風險</div></div>
+  </div>
+  <h2>風險警示</h2>
+  <div class="card alert"><b class="gold">● 橘色：中度風險（示意）</b><div class="note">
+    觸發原因：示意訊號觸發<br>數據依據：示意數據<br>發生日期：示意日期<br>風險程度：中度<br>AI 判斷說明：正式版依串接資料產生並保留紀錄。</div></div>
+  <div class="btns"><span class="chip" style="color:#ff8b96">紅：高度風險</span><span class="chip" style="color:#ffc65c">橘：中度風險</span><span class="chip" style="color:#f7d154">黃：注意訊號</span><span class="chip" style="color:#5ee0b3">綠：相對穩定</span></div>
+</section>
+
+<!-- F 歷史紀錄 -->
+<section class="page" id="page-history">
+  <h2>歷史紀錄及預測績效 <small>示意資料</small></h2>
+  <div class="grid">
+    <div class="card"><div class="label">方向命中率</div><div class="big gold">68%</div></div>
+    <div class="card"><div class="label">區間命中率</div><div class="big gold">58%</div></div>
+    <div class="card"><div class="label">近5日命中率</div><div class="mid gold">60%</div></div>
+    <div class="card"><div class="label">近20日命中率</div><div class="mid gold">68%</div></div>
+    <div class="card"><div class="label">累積預測樣本數</div><div class="mid">88</div></div>
+    <div class="card"><div class="label">多頭／空頭／盤整命中率</div><div class="mid gold">72%／62%／55%</div></div>
+  </div>
+  <div class="btns"><button class="seg on" data-history-filter="all">全部</button><button class="seg" data-history-filter="hit">只看命中</button><button class="seg" data-history-filter="miss">只看未命中</button></div>
+  <div class="card scroll"><table id="historyTable">
+    <tr><th>日期</th><th>AI 預測</th><th>預測區間</th><th>實際方向</th><th>命中</th></tr>
+    <tr data-result="hit"><td>示意日 1</td><td>偏多</td><td>28,688–29,088</td><td class="up">上漲</td><td class="gold">✓</td></tr>
+    <tr data-result="miss"><td>示意日 2</td><td>偏空</td><td>28,288–28,688</td><td class="up">上漲</td><td class="flat">✗</td></tr>
+    <tr data-result="hit"><td>示意日 3</td><td>盤整</td><td>28,488–28,888</td><td class="flat">平盤</td><td class="gold">✓</td></tr>
+  </table><div class="note">正式版保存每日大盤、法人、期貨、產業、AI 預測與警示；預測保留原始結果，不得事後修改。</div></div>
+</section>
+</div>
+
+<nav aria-label="主要導覽">
+  <button class="on" data-page="overview"><b>⌂</b>大盤總覽</button>
+  <button data-page="institutional"><b>◉</b>法人籌碼</button>
+  <button data-page="futures"><b>◎</b>期貨監控</button>
+  <button data-page="industry"><b>▦</b>產業輪動</button>
+  <button data-page="ai"><b>✦</b>AI 分析</button>
+  <button data-page="history"><b>↺</b>歷史紀錄</button>
+</nav>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
