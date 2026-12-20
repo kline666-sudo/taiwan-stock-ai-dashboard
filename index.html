@@ -199,6 +199,129 @@
   <div class="card" id="stockAi"></div>
   <p class="note">AI 評分依官方收盤資料以公開規則計算（趨勢／籌碼／基本面／風險），僅供研究參考，不是投資建議或買賣訊號。</p>
 </section>
+
+<!-- H 個人法寶 Personal Strategy -->
+<section class="page" id="page-personal">
+  <h2>個人法寶 <small>Personal Strategy・策略 E × 盤前流動性</small></h2>
+  <div class="card">
+    <div class="grid3">
+      <div><div class="label">當前交易日期</div><div class="mid" id="psDate">—</div></div>
+      <div><div class="label">資料更新時間</div><div class="mid" id="psUpdated">—</div></div>
+      <div><div class="label">目前策略狀態</div><div class="mid gold" id="psStatus">資料不足</div></div>
+    </div>
+    <div class="note">量化分析助手：專業、中性、數據導向。資料不足一律標示「待補資料」，不推測、不將判斷描述為確定結果。所有輸入保存在這台裝置瀏覽器。</div>
+  </div>
+  <div class="btns" id="psTabs">
+    <button class="seg on" data-ps-tab="structure">策略E結構篩選</button>
+    <button class="seg" data-ps-tab="preopen">盤前流動性監控</button>
+    <button class="seg" data-ps-tab="report">策略診斷報告</button>
+    <button class="seg" data-ps-tab="batch">分批建倉管理</button>
+    <button class="seg" data-ps-tab="risk">風險防守監控</button>
+    <button class="seg" data-ps-tab="history">歷史績效紀錄</button>
+  </div>
+
+  <div class="ps-pane" id="ps-pane-structure">
+    <div class="card">
+      <div class="label">標的（股號或名稱）</div>
+      <div class="search-row"><input id="psCode" placeholder="例如 2382 或 廣達"><button class="seg on" id="psLoad">載入官方收盤</button></div>
+      <div class="note" id="psQuote">尚未載入。載入後自動帶入最新收盤價與當日法人買賣超（官方資料）。</div>
+      <div class="form-grid">
+        <label>目前股價<input id="psPrice" type="number" step="any"></label>
+        <label>MA60 過熱門檻 %（自行設定）<input id="psOverheat" type="number" step="any" placeholder="未設定"></label>
+      </div>
+    </div>
+    <h2>A. 大戶持股結構（&gt;1000張）</h2>
+    <div class="card"><div class="form-grid">
+      <label>大戶持股比例 %<input id="psBigPct" type="number" step="any"></label>
+      <label>近週變化（百分點）<input id="psBigWeek" type="number" step="any"></label>
+      <label>近月變化（百分點）<input id="psBigMonth" type="number" step="any"></label>
+      <label>連續增減持狀態<select id="psBigTrend"><option value="">待補資料</option><option value="up">連續增持</option><option value="flat">穩定</option><option value="down">連續減持</option></select></label>
+      <label>股價上漲期間大戶持股<select id="psBigDivergence"><option value="">待補資料</option><option value="no">未下降</option><option value="yes">下降（背離）</option></select></label>
+    </div><div id="psBigResult" class="result"></div></div>
+    <h2>B. 法人累積流向（20日）</h2>
+    <div class="card"><div class="form-grid">
+      <label>外資20日累積（張）<input id="psInstForeign" type="number" step="any"></label>
+      <label>投信20日累積（張）<input id="psInstTrust" type="number" step="any"></label>
+      <label>自營商20日累積（張）<input id="psInstDealer" type="number" step="any"></label>
+    </div>
+    <label class="wide">或貼上最近20日三大法人每日淨買賣超（張，逗號分隔，自動加總）<textarea id="psInstSeries" rows="2" placeholder="例如 1200,-300,800,..."></textarea></label>
+    <div id="psInstResult" class="result"></div></div>
+    <h2>C. 技術安全邊際</h2>
+    <div class="card">
+      <label class="wide">近60日收盤價（由舊到新，逗號分隔；至少60筆才計算 MA60）<textarea id="psCloses" rows="3" placeholder="例如 250,252,248,..."></textarea></label>
+      <div class="form-grid">
+        <label>週線趨勢<select id="psWeekTrend"><option value="">待補資料</option><option>上升</option><option>盤整</option><option>下降</option></select></label>
+        <label>月線趨勢<select id="psMonthTrend"><option value="">待補資料</option><option>上升</option><option>盤整</option><option>下降</option></select></label>
+      </div>
+      <div id="psTechResult" class="result"></div>
+    </div>
+    <div class="card alert" id="psStage1"></div>
+  </div>
+
+  <div class="ps-pane" id="ps-pane-preopen" hidden>
+    <h2>08:30～08:40 匯率監控（USD/TWD）</h2>
+    <div class="card"><div class="form-grid">
+      <label>前日16:00基準<input id="psFxPrev" type="number" step="any"></label>
+      <label>當日盤前匯率<input id="psFxNow" type="number" step="any"></label>
+    </div><div id="psFxResult" class="result"></div></div>
+    <h2>08:40～08:50 台指期監控</h2>
+    <div class="card"><div class="form-grid">
+      <label>台指期夜盤價格<input id="psFutNight" type="number" step="any"></label>
+      <label>現貨參考價格<input id="psSpotRef" type="number" step="any"></label>
+      <label>除息調整點數<input id="psDivAdj" type="number" step="any" value="0"></label>
+      <label>美股表現<select id="psUsMarket"><option value="">待補資料</option><option value="up">上漲</option><option value="flat">平盤</option><option value="down">下跌</option></select></label>
+    </div><div id="psFutResult" class="result"></div></div>
+    <h2>08:50～08:58 主力分點監控</h2>
+    <div class="card">
+      <div id="psBranches"></div>
+      <div class="search-row"><input id="psBranchName" placeholder="新增分點名稱"><button class="seg" id="psBranchAdd">新增分點</button></div>
+      <div class="note">每分點輸入過去5日每日淨買賣超（張，逗號分隔，由舊到新）與成交量變化 %。</div>
+      <div id="psBranchResult" class="result"></div>
+    </div>
+    <h2>08:58～09:00 集合競價（人工輸入）</h2>
+    <div class="card"><div class="form-grid">
+      <label>最後試撮價格<input id="psTrialPrice" type="number" step="any"></label>
+      <label>參考價（昨收）<input id="psRefPrice" type="number" step="any"></label>
+      <label>委買／委賣變化<select id="psAuctionBook"><option value="">待補資料</option><option value="buy">委買增強</option><option value="flat">平穩</option><option value="sell">委賣增強</option><option value="volatile">劇烈變動</option></select></label>
+    </div><div id="psAuctionResult" class="result"></div></div>
+    <h2>09:00以後 第一根K線確認（開盤後填寫）</h2>
+    <div class="card"><div class="form-grid">
+      <label>開盤價<input id="psKOpen" type="number" step="any"></label>
+      <label>最高價<input id="psKHigh" type="number" step="any"></label>
+      <label>最低價<input id="psKLow" type="number" step="any"></label>
+      <label>收盤價<input id="psKClose" type="number" step="any"></label>
+      <label>成交量（張）<input id="psKVolume" type="number" step="any"></label>
+      <label>平常同段均量（張）<input id="psKVolumeAvg" type="number" step="any"></label>
+    </div><div id="psKResult" class="result"></div></div>
+  </div>
+
+  <div class="ps-pane" id="ps-pane-report" hidden>
+    <div class="card" id="psReport"></div>
+    <div class="btns"><button class="watch-btn big" id="psSaveReport">儲存本次診斷到歷史紀錄</button></div>
+  </div>
+
+  <div class="ps-pane" id="ps-pane-batch" hidden>
+    <div class="card"><div class="form-grid">
+      <label>預計投入總資金（元）<input id="psCapital" type="number" step="any"></label>
+      <label>批次數<select id="psBatchCount"><option value="4">四批</option><option value="3">三批</option></select></label>
+      <label>建倉價格下限<input id="psPriceLow" type="number" step="any"></label>
+      <label>建倉價格上限<input id="psPriceHigh" type="number" step="any"></label>
+    </div><div class="note">預設四批各25%。禁止單一交易日一次投入全部預定資金，系統會檢查同日批次合計。</div></div>
+    <div id="psBatches"></div>
+    <div class="card" id="psBatchSummary"></div>
+  </div>
+
+  <div class="ps-pane" id="ps-pane-risk" hidden>
+    <div class="card" id="psRisk"></div>
+    <div class="btns"><button class="watch-btn big" id="psSaveRisk">記錄目前風險狀態</button></div>
+    <div class="card"><div class="label">風險觸發紀錄</div><div id="psRiskLog" class="result"></div></div>
+  </div>
+
+  <div class="ps-pane" id="ps-pane-history" hidden>
+    <div class="card" id="psHistoryStats"></div>
+    <div class="card"><div class="label">歷史診斷紀錄</div><div id="psHistory" class="result"></div></div>
+  </div>
+</section>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -210,9 +333,11 @@
   <button data-page="ai"><b>✦</b>AI 分析</button>
   <button data-page="history"><b>↺</b>歷史紀錄</button>
   <button data-page="stock"><b>⌕</b>個股查詢</button>
+  <button data-page="personal"><b>◆</b>個人法寶</button>
 </nav>
 <script src="assets/js/demo-data.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/personal.js"></script>
 </body>
 </html>
