@@ -295,7 +295,7 @@
 
   window.__stocks = stocks;
   var availableDates = [];
-  function loadData(date) {
+  function loadData(date, keepNote) {
     var url = date ? 'data/history/' + date + '.json' : 'data/latest.json';
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -307,7 +307,7 @@
       if (dp && d.market && d.market.date) dp.value = d.market.date;
       if (sel && d.market && d.market.date) sel.value = d.market.date;
       var note = document.getElementById('dateNote');
-      if (note) note.textContent = '';
+      if (note && !keepNote) note.textContent = '';
     });
   }
   fetch('data/index.json').then(function (r) { return r.ok ? r.json() : { dates: [] }; })
@@ -327,7 +327,7 @@
         var note = document.getElementById('dateNote');
         var nearest = availableDates.length ? availableDates[availableDates.length - 1] : '';
         if (note) note.textContent = '無 ' + dp.value + ' 資料（假日或尚未累積），目前顯示最近交易日 ' + nearest + '；可用日期見下拉清單。';
-        if (nearest) { dp.value = nearest; loadData(nearest); }
+        if (nearest) { dp.value = nearest; loadData(nearest, true); }
       });
     }).catch(function () {})
     .then(function () { return loadData(null); })
