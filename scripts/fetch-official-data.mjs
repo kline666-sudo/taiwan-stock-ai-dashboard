@@ -1,7 +1,7 @@
 // 官方資料抓取：證交所 TWSE OpenAPI、櫃買中心 TPEx OpenAPI、公開資訊觀測站彙總（t187ap05）。
 // 產出 data/latest.json 供 GitHub Pages 前端讀取（同源，避免 CORS 與大 payload）。
 // 原則：缺漏不編造（null）、每來源標示日期與狀態、失敗來源記錄於 meta.errors。
-import { writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readdirSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -238,6 +238,68 @@ async function main() {
     ? readdirSync(join(root, 'data/history')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')).sort()
     : [];
   writeFileSync(join(root, 'data/index.json'), JSON.stringify({ dates, latest: out.market.date }));
+  // 個人法寶序列追加：收盤價與三大法人（張），供 MA 與法人20日計算
+  try {
+    const seriesPath = join(root, 'data/series.json');
+    if (existsSync(seriesPath) && out.market.date) {
+      const series = JSON.parse(readFileSync(seriesPath, 'utf8'));
+      if (!series.dates.includes(out.market.date) && out.market.date > series.dates[series.dates.length - 1]) {
+        const byCode = new Map(stocks.map(st => [st.code, st]));
+        series.dates.push(out.market.date);
+        for (const code of Object.keys(series.stocks)) {
+          const st = byCode.get(code);
+          series.stocks[code].close.push(st ? st.close : null);
+          series.stocks[code].foreign.push(st ? st.foreignNetLots : null);
+          series.stocks[code].trust.push(st ? st.trustNetLots : null);
+          series.stocks[code].dealer.push(st ? st.dealerNetLots : null);
+        }
+        for (const st of stocks) {
+          if (!series.stocks[st.code]) {
+            const n = series.dates.length - 1;
+            series.stocks[st.code] = {
+              close: [...Array(n).fill(null), st.close],
+              foreign: [...Array(n).fill(null), st.foreignNetLots],
+              trust: [...Array(n).fill(null), st.trustNetLots],
+              dealer: [...Array(n).fill(null), st.dealerNetLots]
+            };
+          }
+        }
+        while (series.dates.length > 90) {
+          series.dates.shift();
+          for (const code of Object.keys(series.stocks))
+            for (const k of ['close', 'foreign', 'trust', 'dealer']) series.stocks[code][k].shift();
+        }
+        writeFileSync(seriesPath, JSON.stringify(series));
+        console.log('series appended', out.market.date, series.dates.length, 'days');
+      }
+    }
+  } catch (e) { console.log('series append failed', e.message); }
+  // 集保大戶持股（千張以上，持股分級 15）每週快照累積
+  try {
+    const r = await fetch('https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5',
+      { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; taiwan-stock-ai-dashboard)' }, signal: AbortSignal.timeout(150000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const csv = await r.text();
+    let snapDate = null; const holders = {};
+    for (const line of csv.split(/\r?\n/).slice(1)) {
+      const [date, rawCode, level, , , pct] = line.split(','); const code = (rawCode || '').trim();
+      if (level === '15' && /^\d{4}$/.test(code || '')) {
+        snapDate = date; holders[code] = num(pct);
+      }
+    }
+    if (snapDate && Object.keys(holders).length) {
+      const isoDate = `${snapDate.slice(0, 4)}-${snapDate.slice(4, 6)}-${snapDate.slice(6, 8)}`;
+      const bigPath = join(root, 'data/big-holder.json');
+      const big = existsSync(bigPath) ? JSON.parse(readFileSync(bigPath, 'utf8')) : { snapshots: [] };
+      if (!big.snapshots.some(x => x.date === isoDate)) {
+        big.snapshots.push({ date: isoDate, stocks: holders });
+        big.snapshots.sort((a, b) => a.date.localeCompare(b.date));
+        big.snapshots = big.snapshots.slice(-30);
+        writeFileSync(bigPath, JSON.stringify(big));
+      }
+      console.log('big-holder snapshot', isoDate, Object.keys(holders).length, 'stocks, total snapshots', big.snapshots.length);
+    }
+  } catch (e) { console.log('big-holder fetch failed', e.message); }
   console.log('written data/latest.json stocks', stocks.length, 'industry', industry.length,
     'taiex', JSON.stringify(out.market.taiex), 'date', out.market.date, 'errors', errors);
 }

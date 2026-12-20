@@ -42,11 +42,58 @@
     $('psPrice').value = st.close;
     $('psQuote').textContent = st.code + ' ' + st.name + '（' + (st.industry || '') + '）收盤 ' + st.close +
       '，漲跌 ' + (st.changePct > 0 ? '+' : '') + st.changePct + '%，當日外資 ' + fmt(st.foreignNetLots, 0) +
-      ' 張、投信 ' + fmt(st.trustNetLots, 0) + ' 張、自營商 ' + fmt(st.dealerNetLots, 0) + ' 張（' + (st.date || '') + ' 官方資料）。20日累積與大戶持股仍需補齊。';
+      ' 張、投信 ' + fmt(st.trustNetLots, 0) + ' 張、自營商 ' + fmt(st.dealerNetLots, 0) + ' 張（' + (st.date || '') + ' 官方資料）。正在載入歷史序列與大戶持股…';
+    loadOfficialSeries(st);
     $('psDate').textContent = st.date || today();
     persistInputs(); recalc();
   });
 
+
+  var seriesCache = null;
+  function loadOfficialSeries(st) {
+    if (!seriesCache) {
+      seriesCache = Promise.all([
+        fetch('data/series.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('data/big-holder.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]);
+    }
+    seriesCache.then(function (res) {
+      var series = res[0], big = res[1], notes = [];
+      if (series && series.stocks[st.code]) {
+        var rec = series.stocks[st.code];
+        var closes = rec.close.filter(function (x) { return x !== null; });
+        if (closes.length) { $('psCloses').value = closes.join(','); notes.push('歷史收盤 ' + closes.length + ' 日（MA自動計算）'); }
+        var sum20 = function (arr) {
+          var v = arr.slice(-20).filter(function (x) { return x !== null; });
+          return v.length >= 20 ? v.reduce(function (a, b) { return a + b; }, 0) : null;
+        };
+        var f20 = sum20(rec.foreign), t20 = sum20(rec.trust), d20 = sum20(rec.dealer);
+        if (f20 !== null) { $('psInstForeign').value = f20; $('psInstTrust').value = t20; $('psInstDealer').value = d20;
+          notes.push('法人20日累積已帶入（外資 ' + fmt(f20, 0) + '、投信 ' + fmt(t20, 0) + '、自營商 ' + fmt(d20, 0) + ' 張）'); }
+      }
+      if (big && big.snapshots && big.snapshots.length) {
+        var snaps = big.snapshots.filter(function (x) { return x.stocks[st.code] !== undefined && x.stocks[st.code] !== null; });
+        if (snaps.length) {
+          var latest = snaps[snaps.length - 1];
+          $('psBigPct').value = latest.stocks[st.code];
+          notes.push('千張大戶 ' + latest.stocks[st.code] + '%（集保 ' + latest.date + '）');
+          if (snaps.length >= 2) {
+            var wk = latest.stocks[st.code] - snaps[snaps.length - 2].stocks[st.code];
+            $('psBigWeek').value = Math.round(wk * 100) / 100;
+            $('psBigTrend').value = wk > 0.01 ? 'up' : (wk < -0.01 ? 'down' : 'flat');
+            notes.push('近週變化 ' + fmt(wk) + ' 個百分點');
+          }
+          if (snaps.length >= 5) {
+            var mo = latest.stocks[st.code] - snaps[snaps.length - 5].stocks[st.code];
+            $('psBigMonth').value = Math.round(mo * 100) / 100;
+            notes.push('近月變化 ' + fmt(mo) + ' 個百分點');
+          } else notes.push('大戶近月變化待累積快照（目前 ' + snaps.length + ' 週）');
+        }
+      }
+      $('psQuote').textContent += notes.length ? '已自動帶入官方資料：' + notes.join('；') + '。' : '歷史序列尚未就緒，其餘欄位可人工輸入。';
+      persistInputs(); recalc();
+    });
+  }
   function persistInputs() {
     document.querySelectorAll('#page-personal input, #page-personal select, #page-personal textarea').forEach(function (el) {
       if (el.id) state.inputs[el.id] = el.value;
