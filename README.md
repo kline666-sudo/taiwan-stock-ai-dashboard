@@ -22,6 +22,9 @@ npm run build:preview  # 產生單檔預覽 dist/preview.html
 - 開發流程：`docs/plan.md`
 - 資料串接計畫：`docs/data-plan.md`
 
+## 線上預覽
+https://kline666-sudo.github.io/taiwan-stock-ai-dashboard/（GitHub Pages，main 分支）
+
 ## 尚未完成
-GitHub repo 建立與部署網址、真實資料串接、後端排程、資料庫上線、AI 分析實作（見 `docs/data-plan.md`）。
+真實資料串接、後端排程、資料庫上線、AI 分析實作（見 `docs/data-plan.md`）。
 API 金鑰只放後端環境變數（`.env.example`），不寫入公開程式碼。

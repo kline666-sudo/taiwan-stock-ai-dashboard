@@ -1,6 +1,6 @@
 # 股票網站開發規劃
 
-狀態：設計方向已由使用者確認（2026-12-20）；第一階段已完成模組化專案架構（index.html + assets/ + docs/ + db/ + src/ + tests/，煙霧測試與本機 HTTP 檢查通過），待使用者確認 repo 名稱與公開/私人後建立 GitHub repo 並部署預覽網址；尚未串接真實資料。規格書去重保存於 `docs/spec.md`；規格提及的參考截圖未附在本對話。
+狀態：設計方向已由使用者確認（2026-12-20）；第一階段已完成模組化專案架構（index.html + assets/ + docs/ + db/ + src/ + tests/，煙霧測試與本機 HTTP 檢查通過），公開 repo kline666-sudo/taiwan-stock-ai-dashboard 已建立、17 個檔案已上傳，GitHub Pages 已啟用並驗證 https://kline666-sudo.github.io/taiwan-stock-ai-dashboard/ 可開啟（2026-12-20）；尚未串接真實資料。規格書去重保存於 `docs/spec.md`；規格提及的參考截圖未附在本對話。
 
 ## 網站開發流程
 
