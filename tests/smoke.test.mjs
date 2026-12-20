@@ -15,15 +15,12 @@ for (const f of required) assert.ok(existsSync(join(root, f)), `missing ${f}`);
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 const pages = [...html.matchAll(/id="page-([a-z]+)"/g)].map(m => m[1]);
 const nav = [...html.matchAll(/data-page="([a-z]+)"/g)].map(m => m[1]);
-assert.deepStrictEqual(pages, ['overview', 'institutional', 'futures', 'industry', 'ai', 'history']);
+assert.deepStrictEqual(pages, ['overview', 'institutional', 'futures', 'industry', 'ai', 'history', 'stock']);
 assert.deepStrictEqual(nav, pages);
 assert.ok(html.includes('示意資料'), 'demo label');
-assert.ok(html.includes('不包含個股分析'), 'no individual stock note');
-assert.ok(html.includes('不呈現個股推薦'), 'industry no-stock note');
-for (const banned of ['自選股', '買賣訊號']) {
-  assert.ok(!html.includes(banned), `banned feature text: ${banned}`);
-}
-for (const label of ['大盤總覽', '法人籌碼', '期貨監控', '產業輪動', 'AI 分析', '歷史紀錄']) {
+assert.ok(html.includes('個股查詢'), 'stock module');
+assert.ok(html.includes('不是投資建議或買賣訊號'), 'ai disclaimer');
+for (const label of ['大盤總覽', '法人籌碼', '期貨監控', '產業輪動', 'AI 分析', '歷史紀錄', '個股查詢']) {
   assert.ok(html.includes(label), `missing label ${label}`);
 }
 console.log('smoke test OK:', pages.length, 'pages, nav matches');

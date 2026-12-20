@@ -1,5 +1,5 @@
 -- 台灣股市 AI 智慧分析系統：資料庫結構草案（PostgreSQL / Supabase）
--- 整體市場資料，不含個股資料表。AI 預測 append-only，不得事後修改。
+-- 整體市場與個股資料（2026-12-20 新增個股模組）。AI 預測 append-only，不得事後修改。
 
 create table if not exists market_daily (
   trade_date date primary key,
@@ -53,5 +53,25 @@ create table if not exists risk_alerts (
   trigger_reason text not null,
   data_basis text not null,
   ai_explanation text not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists stock_daily (
+  trade_date date not null,
+  stock_code text not null,
+  stock_name text, industry text,
+  close numeric, change_pct numeric, volume_lots bigint,
+  foreign_net bigint, trust_net bigint, dealer_net bigint,
+  margin_balance bigint, short_balance bigint,
+  source text not null, updated_at timestamptz not null default now(),
+  primary key (trade_date, stock_code)
+);
+
+create table if not exists stock_ai_analysis (
+  id bigint generated always as identity primary key,
+  stock_code text not null,
+  analysis_date date not null,
+  trend_score int, chip_score int, fundamental_score int, risk_score int,
+  summary text, data_basis jsonb,
   created_at timestamptz not null default now()
 );

@@ -10,7 +10,7 @@
 <div class="wrap">
 <header>
   <div><h1>台灣股市 <span>AI</span> 智慧分析系統</h1>
-  <div class="sub">交易日期：<span id="tradeDateLabel">示意日期</span>　｜　資料更新時間：尚未串接（示意）<br>整體市場分析，不包含個股分析</div></div>
+  <div class="sub">交易日期：<span id="tradeDateLabel">示意日期</span>　｜　資料更新時間：尚未串接（示意）<br>整體市場分析＋個股查詢（示意資料）</div></div>
   <label class="note">日期選擇（示意）<br><input type="date" id="datePick"></label>
 </header>
 <div class="demo">⚠ 第一階段視覺介面：以下全部為「示意資料」，非即時行情、非投資建議。資料串接將於後續階段進行。</div>
@@ -175,6 +175,30 @@
     <tr data-result="hit"><td>示意日 3</td><td>盤整</td><td>28,488–28,888</td><td class="flat">平盤</td><td class="gold">✓</td></tr>
   </table><div class="note">正式版保存每日大盤、法人、期貨、產業、AI 預測與警示；預測保留原始結果，不得事後修改。</div></div>
 </section>
+
+<!-- G 個股查詢 -->
+<section class="page" id="page-stock">
+  <h2>個股查詢 <small>示意資料・尚未串接真實行情</small></h2>
+  <div class="card">
+    <div class="search-row">
+      <input id="stockSearch" type="search" placeholder="輸入股號或名稱，例如 2382、廣達" aria-label="個股搜尋">
+      <button class="seg on" id="stockSearchBtn">查詢</button>
+    </div>
+    <div id="stockResults" class="stock-list"></div>
+    <div class="note">正式版資料來源：證交所／櫃買中心／公開資訊觀測站；WantGoo、Goodinfo 僅提供外部連結，不複製其內容。</div>
+  </div>
+
+  <h2>自選清單</h2>
+  <div class="card"><div id="watchlist" class="stock-list"></div>
+  <div class="note">自選清單保存在這台裝置的瀏覽器（localStorage），不會上傳。</div></div>
+
+  <h2>個股資料</h2>
+  <div class="card" id="stockDetail"></div>
+
+  <h2>AI 個股分析</h2>
+  <div class="card" id="stockAi"></div>
+  <p class="note">AI 分析為示意評分，僅供研究參考，不是投資建議或買賣訊號；正式版將以官方資料計算並保留歷史紀錄驗證。</p>
+</section>
 </div>
 
 <nav aria-label="主要導覽">
@@ -184,6 +208,7 @@
   <button data-page="industry"><b>▦</b>產業輪動</button>
   <button data-page="ai"><b>✦</b>AI 分析</button>
   <button data-page="history"><b>↺</b>歷史紀錄</button>
+  <button data-page="stock"><b>⌕</b>個股查詢</button>
 </nav>
 <script src="assets/js/demo-data.js"></script>
 <script src="assets/js/charts.js"></script>
