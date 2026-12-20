@@ -31,13 +31,6 @@
   });
   window.StockCharts.setTrend('day');
 
-  var datePick = document.getElementById('datePick');
-  var dateLabel = document.getElementById('tradeDateLabel');
-  if (datePick && dateLabel) {
-    datePick.addEventListener('change', function () {
-      dateLabel.textContent = datePick.value ? datePick.value + '（示意，未串接該日資料）' : '示意日期';
-    });
-  }
 
   document.querySelectorAll('[data-industry-sort]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -301,12 +294,46 @@
   }
 
   window.__stocks = stocks;
-  fetch('data/latest.json').then(function (r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }).then(applyReal).catch(function () {
-    document.getElementById('dataStatus').textContent = '官方資料載入失敗，顯示示意資料';
-    document.getElementById('dataBanner').textContent = '⚠ 官方資料載入失敗，以下為示意資料，非即時行情、非投資建議。';
-  });
+  var availableDates = [];
+  function loadData(date) {
+    var url = date ? 'data/history/' + date + '.json' : 'data/latest.json';
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      applyReal(d);
+      var dp = document.getElementById('datePick');
+      var sel = document.getElementById('dateAvailable');
+      if (dp && d.market && d.market.date) dp.value = d.market.date;
+      if (sel && d.market && d.market.date) sel.value = d.market.date;
+      var note = document.getElementById('dateNote');
+      if (note) note.textContent = '';
+    });
+  }
+  fetch('data/index.json').then(function (r) { return r.ok ? r.json() : { dates: [] }; })
+    .then(function (idx) {
+      availableDates = idx.dates || [];
+      var sel = document.getElementById('dateAvailable');
+      if (sel) {
+        sel.innerHTML = availableDates.slice().reverse().map(function (d) {
+          return '<option value="' + d + '">' + d + '</option>';
+        }).join('');
+        sel.addEventListener('change', function () { if (sel.value) loadData(sel.value); });
+      }
+      var dp = document.getElementById('datePick');
+      if (dp) dp.addEventListener('change', function () {
+        if (!dp.value) return;
+        if (availableDates.indexOf(dp.value) !== -1) { loadData(dp.value); return; }
+        var note = document.getElementById('dateNote');
+        var nearest = availableDates.length ? availableDates[availableDates.length - 1] : '';
+        if (note) note.textContent = '無 ' + dp.value + ' 資料（假日或尚未累積），目前顯示最近交易日 ' + nearest + '；可用日期見下拉清單。';
+        if (nearest) { dp.value = nearest; loadData(nearest); }
+      });
+    }).catch(function () {})
+    .then(function () { return loadData(null); })
+    .catch(function () {
+      document.getElementById('dataStatus').textContent = '官方資料載入失敗，顯示示意資料';
+      document.getElementById('dataBanner').textContent = '⚠ 官方資料載入失敗，以下為示意資料，非即時行情、非投資建議。';
+    });
 
 })();

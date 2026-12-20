@@ -1,7 +1,7 @@
 // 官方資料抓取：證交所 TWSE OpenAPI、櫃買中心 TPEx OpenAPI、公開資訊觀測站彙總（t187ap05）。
 // 產出 data/latest.json 供 GitHub Pages 前端讀取（同源，避免 CORS 與大 payload）。
 // 原則：缺漏不編造（null）、每來源標示日期與狀態、失敗來源記錄於 meta.errors。
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -231,8 +231,13 @@ async function main() {
     industry,
     stocks
   };
-  mkdirSync(join(root, 'data'), { recursive: true });
+  mkdirSync(join(root, 'data/history'), { recursive: true });
   writeFileSync(join(root, 'data/latest.json'), JSON.stringify(out));
+  if (out.market.date) writeFileSync(join(root, 'data/history', out.market.date + '.json'), JSON.stringify(out));
+  const dates = existsSync(join(root, 'data/history'))
+    ? readdirSync(join(root, 'data/history')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')).sort()
+    : [];
+  writeFileSync(join(root, 'data/index.json'), JSON.stringify({ dates, latest: out.market.date }));
   console.log('written data/latest.json stocks', stocks.length, 'industry', industry.length,
     'taiex', JSON.stringify(out.market.taiex), 'date', out.market.date, 'errors', errors);
 }
