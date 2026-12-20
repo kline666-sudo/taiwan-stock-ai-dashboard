@@ -72,14 +72,44 @@
   function pctClass(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); }
   function pctText(v) { return (v > 0 ? '▲ +' : (v < 0 ? '▼ ' : '')) + v.toFixed(2) + '%'; }
 
-  function stockItem(st, actionLabel, onAction) {
-    var b = document.createElement('button');
-    b.className = 'stock-item';
-    b.innerHTML = '<span><b>' + st.code + ' ' + st.name + '</b><small>' + st.industry + '・示意</small></span>' +
-      '<span class="' + pctClass(st.changePct) + '">' + st.price + '<small>' + pctText(st.changePct) + '</small></span>' +
-      '<span class="gold">' + actionLabel + '</span>';
-    b.addEventListener('click', function (ev) { onAction(st, ev); });
-    return b;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function toggleWatchCode(code) {
+    if (watch.indexOf(code) !== -1) {
+      watch = watch.filter(function (c) { return c !== code; });
+      toast('已從自選清單移除 ' + code);
+    } else {
+      watch.push(code);
+      toast('✓ 已加入自選清單 ' + code);
+    }
+    saveWatch(); renderWatch(); renderDetail(); doSearch();
+  }
+  function stockItem(st, mode) {
+    var inWatch = watch.indexOf(st.code) !== -1;
+    var row = document.createElement('div');
+    row.className = 'stock-item';
+    var main = document.createElement('button');
+    main.className = 'stock-main';
+    main.innerHTML = '<span><b>' + st.code + ' ' + st.name + '</b><small>' + st.industry + '</small></span>' +
+      '<span class="' + pctClass(st.changePct) + '">' + st.price + '<small>' + pctText(st.changePct) + '</small></span>';
+    main.addEventListener('click', function () {
+      selectStock(st);
+      var d = document.getElementById('stockDetail');
+      if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var act = document.createElement('button');
+    act.className = 'watch-btn' + (inWatch ? ' on' : '');
+    act.textContent = mode === 'watch' ? '移除' : (inWatch ? '✓ 已加入' : '＋ 加入自選');
+    act.setAttribute('aria-label', act.textContent + ' ' + st.code + ' ' + st.name);
+    act.addEventListener('click', function () { toggleWatchCode(st.code); });
+    row.appendChild(main);
+    row.appendChild(act);
+    return row;
   }
 
   function renderResults(list) {
@@ -88,7 +118,7 @@
     box.innerHTML = '';
     if (!list.length) { box.innerHTML = '<div class="note">找不到符合的示意個股，請換股號或名稱。</div>'; return; }
     list.forEach(function (st) {
-      box.appendChild(stockItem(st, '查看', function () { selectStock(st); }));
+      box.appendChild(stockItem(st, 'search'));
     });
   }
 
@@ -98,15 +128,7 @@
     box.innerHTML = '';
     var list = stocks.filter(function (st) { return watch.indexOf(st.code) !== -1; });
     if (!list.length) { box.innerHTML = '<div class="note">尚未加入自選股。在個股資料按「加入自選」。</div>'; return; }
-    list.forEach(function (st) {
-      box.appendChild(stockItem(st, '移除', function (s2, ev) {
-        // 點整列查看；長按概念改以移除鈕文字區分：點擊右側文字區移除
-        if (ev.target && ev.target.textContent === '移除') {
-          watch = watch.filter(function (c) { return c !== s2.code; });
-          saveWatch(); renderWatch(); renderDetail();
-        } else { selectStock(s2); }
-      }));
-    });
+    list.forEach(function (st) { box.appendChild(stockItem(st, 'watch')); });
   }
 
   function scoreRow(label, v, color) {
@@ -129,15 +151,11 @@
       '<div><div class="label">月營收年增</div><div class="mid">' + (st.revenueYoYText || st.revenueYoY) + '</div></div>' +
       '<div><div class="label">殖利率</div><div class="mid">' + st.eps + '</div></div>' +
       '<div><div class="label">本益比</div><div class="mid">' + (st.peText || st.pe) + '</div></div></div>' +
-      '<div class="btns"><button class="seg' + (inWatch ? ' on' : '') + '" id="toggleWatch">' + (inWatch ? '已在自選（點按移除）' : '加入自選') + '</button></div>' +
+      '<div class="btns"><button class="watch-btn big' + (inWatch ? ' on' : '') + '" id="toggleWatch">' + (inWatch ? '✓ 已在自選清單（點按移除）' : '＋ 加入自選清單') + '</button></div>' +
       '<a class="link-btn" target="_blank" rel="noopener" href="https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=' + st.code + '">Goodinfo 個股頁（外部連結）</a>' +
       '<a class="link-btn" target="_blank" rel="noopener" href="https://www.wantgoo.com/">WantGoo 玩股網（外部連結）</a>';
     var btn = document.getElementById('toggleWatch');
-    if (btn) btn.addEventListener('click', function () {
-      if (watch.indexOf(st.code) !== -1) watch = watch.filter(function (c) { return c !== st.code; });
-      else watch.push(st.code);
-      saveWatch(); renderWatch(); renderDetail();
-    });
+    if (btn) btn.addEventListener('click', function () { toggleWatchCode(st.code); });
     a.innerHTML =
       '<div class="label">AI 評分（示意，0–100）</div>' +
       scoreRow('趨勢', st.scores.trend, 'var(--red)') +

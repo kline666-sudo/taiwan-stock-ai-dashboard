@@ -40,3 +40,11 @@ nav{grid-template-columns:repeat(7,1fr)}
 .stock-item small{color:var(--muted);display:block;margin-top:2px}
 .score-row{display:grid;grid-template-columns:76px 1fr 44px;gap:8px;align-items:center;margin:10px 0;font-size:14px}
 .link-btn{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:7px 14px;text-decoration:none;margin:4px 6px 4px 0;font-size:14px}
+
+.stock-item{cursor:default}
+.stock-main{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--text);text-align:left;padding:0;font:inherit;cursor:pointer}
+.watch-btn{flex:none;background:var(--gold);color:#231600;border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.watch-btn.on{background:#12325e;color:var(--gold2);border:1px solid var(--gold)}
+.watch-btn.big{width:100%;font-size:17px;padding:14px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#231600;font-weight:700;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
