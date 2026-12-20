@@ -10,15 +10,15 @@
 <div class="wrap">
 <header>
   <div><h1>台灣股市 <span>AI</span> 智慧分析系統</h1>
-  <div class="sub">交易日期：<span id="tradeDateLabel">示意日期</span>　｜　資料更新時間：尚未串接（示意）<br>整體市場分析＋個股查詢（示意資料）</div></div>
+  <div class="sub">交易日期：<span id="tradeDateLabel">載入中</span>　｜　<span id="dataStatus">官方資料載入中…</span><br>整體市場分析＋個股查詢</div></div>
   <label class="note">日期選擇（示意）<br><input type="date" id="datePick"></label>
 </header>
-<div class="demo">⚠ 第一階段視覺介面：以下全部為「示意資料」，非即時行情、非投資建議。資料串接將於後續階段進行。</div>
+<div class="demo" id="dataBanner">官方收盤資料載入中…（證交所／櫃買中心／公開資訊觀測站）</div>
 
 <!-- A 大盤總覽 / 首頁 -->
 <section class="page active" id="page-overview">
-  <h2>台灣大盤行情總覽 <small>示意資料</small></h2>
-  <div class="grid">
+  <h2>台灣大盤行情總覽 <small id="marketDateNote">官方收盤資料</small></h2>
+  <div class="grid" id="marketCards">
     <div class="card"><div class="label">加權指數</div><div class="big">28,888.88</div><div class="up">▲ 188.88（+0.66%）</div></div>
     <div class="card"><div class="label">櫃買指數</div><div class="big">288.88</div><div class="up">▲ +0.88%</div></div>
     <div class="card"><div class="label">上市成交金額</div><div class="big">4,888 億</div><div class="note">示意</div></div>
@@ -36,8 +36,8 @@
     <div class="note" id="trendNote">當日示意走勢</div>
   </div>
 
-  <h2>三大法人資金監控</h2>
-  <div class="grid3">
+  <h2>三大法人資金監控 <small>上市</small></h2>
+  <div class="grid3" id="instHome">
     <div class="card"><div class="label">外資買賣超</div><div class="mid up">+188.8 億</div><div class="note">連續買超 3 天（示意）</div></div>
     <div class="card"><div class="label">投信買賣超</div><div class="mid up">+28.8 億</div><div class="note">示意</div></div>
     <div class="card"><div class="label">自營商買賣超</div><div class="mid down">−18.8 億</div><div class="note">示意</div></div>
@@ -52,8 +52,8 @@
   <h2>AI 預測準確率</h2>
   <div class="card"><span class="label">近20日方向命中率（示意）</span><div class="big gold">68%</div><div class="note">累積樣本數：示意。正式上線後保留原始預測，不得事後修改。</div></div>
 
-  <h2>產業資金輪動排行</h2>
-  <div class="card">
+  <h2>產業資金輪動排行 <small>成交金額前五</small></h2>
+  <div class="card" id="industryHome">
     <div class="bar-row"><span>半導體</span><div class="track"><div class="fill" style="width:92%;background:var(--red)"></div></div><b class="up">+2.88%</b></div>
     <div class="bar-row"><span>AI 伺服器</span><div class="track"><div class="fill" style="width:78%;background:var(--red)"></div></div><b class="up">+2.28%</b></div>
     <div class="bar-row"><span>散熱</span><div class="track"><div class="fill" style="width:60%;background:var(--red)"></div></div><b class="up">+1.68%</b></div>
@@ -61,10 +61,10 @@
   </div>
 
   <h2>市場風險警示</h2>
-  <div class="card alert"><b class="gold">● 中度風險（示意）</b><div class="note">觸發原因／數據依據／日期／AI 說明將於 AI 模組完整呈現。</div></div>
+  <div class="card alert" id="homeAlert"><b class="gold">● 中度風險（示意）</b><div class="note">觸發原因／數據依據／日期／AI 說明將於 AI 模組完整呈現。</div></div>
 
   <h2>市場整體統計</h2>
-  <div class="grid4">
+  <div class="grid4" id="statsGrid">
     <div class="card"><div class="label">上漲家數</div><div class="mid up">888</div></div>
     <div class="card"><div class="label">下跌家數</div><div class="mid down">588</div></div>
     <div class="card"><div class="label">平盤家數</div><div class="mid flat">88</div></div>
@@ -79,8 +79,8 @@
 
 <!-- B 法人籌碼 -->
 <section class="page" id="page-institutional">
-  <h2>三大法人資金監控 <small>示意資料</small></h2>
-  <div class="grid">
+  <h2>三大法人資金監控 <small id="instDateNote">官方資料</small></h2>
+  <div class="grid" id="instPageCards">
     <div class="card"><div class="label">外資</div><div class="big up">+188.8 億</div><div class="note">連續買超 3 天</div></div>
     <div class="card"><div class="label">投信</div><div class="big up">+28.8 億</div></div>
     <div class="card"><div class="label">自營商</div><div class="big down">−18.8 億</div></div>
@@ -101,7 +101,7 @@
 
 <!-- C 期貨監控 -->
 <section class="page" id="page-futures">
-  <h2>期貨與選擇權籌碼 <small>示意資料</small></h2>
+  <h2>期貨與選擇權籌碼 <small>示意資料・期交所串接中</small></h2>
   <div class="grid">
     <div class="card"><div class="label">外資台指期淨多單</div><div class="big up">18,888 口</div><div class="note">淨空單以負值呈現（示意）</div></div>
     <div class="card"><div class="label">外資未平倉口數</div><div class="big">88,888 口</div></div>
@@ -119,8 +119,8 @@
 
 <!-- D 產業輪動 -->
 <section class="page" id="page-industry">
-  <h2>產業資金輪動 <small>產業群組為單位・示意資料・不呈現個股推薦</small></h2>
-  <div class="heat">
+  <h2>產業資金輪動 <small>官方類股指數＋產業成交金額・不呈現個股推薦</small></h2>
+  <div class="heat" id="industryHeat">
     <div class="h-up2">半導體<small>+2.88%</small></div><div class="h-up2">AI 伺服器<small>+2.28%</small></div>
     <div class="h-up1">PCB<small>+1.28%</small></div><div class="h-up1">記憶體<small>+0.98%</small></div>
     <div class="h-up1">散熱<small>+1.68%</small></div><div class="h-up1">電子零組件<small>+0.68%</small></div>
@@ -138,27 +138,27 @@
 
 <!-- E AI 分析 -->
 <section class="page" id="page-ai">
-  <h2>AI 市場預測與風險警示 <small>示意資料</small></h2>
+  <h2>AI 市場預測與風險警示 <small id="aiDateNote">規則式分析</small></h2>
   <div class="grid">
-    <div class="card"><div class="label">隔日大盤方向預測</div><div class="big gold">偏多</div><div class="note">示意判斷</div></div>
-    <div class="card"><div class="label">隔日預測區間</div><div class="big gold">28,688–29,088</div><div class="note">示意區間</div></div>
+    <div class="card"><div class="label">隔日大盤方向研判（規則式）</div><div class="big gold" id="aiDirection">偏多</div><div class="note">示意判斷</div></div>
+    <div class="card"><div class="label">隔日參考區間</div><div class="big gold" id="aiRange">28,688–29,088</div><div class="note">示意區間</div></div>
   </div>
   <div class="card" style="margin-top:10px"><div class="label">市場多空強度（示意）</div>
-    <div class="meter"><i></i></div><div class="note">偏空 ←→ 偏多；目前示意位置 68</div></div>
+    <div class="meter"><i></i></div><div class="note" id="aiStrengthNote">偏空 ←→ 偏多</div></div>
   <div class="grid3" style="margin-top:10px">
-    <div class="card"><div class="label">資金流向判斷</div><div class="mid gold">流入電子產業</div></div>
-    <div class="card"><div class="label">產業輪動方向</div><div class="mid gold">半導體／AI 伺服器</div></div>
-    <div class="card"><div class="label">市場風險評估</div><div class="mid gold">中度風險</div></div>
+    <div class="card"><div class="label">資金流向判斷</div><div class="mid gold" id="aiFlow">流入電子產業</div></div>
+    <div class="card"><div class="label">產業輪動方向</div><div class="mid gold" id="aiRotation">半導體／AI 伺服器</div></div>
+    <div class="card"><div class="label">市場風險評估</div><div class="mid gold" id="aiRisk">中度風險</div></div>
   </div>
   <h2>風險警示</h2>
-  <div class="card alert"><b class="gold">● 橘色：中度風險（示意）</b><div class="note">
+  <div class="card alert" id="aiAlert"><b class="gold">● 橘色：中度風險（示意）</b><div class="note">
     觸發原因：示意訊號觸發<br>數據依據：示意數據<br>發生日期：示意日期<br>風險程度：中度<br>AI 判斷說明：正式版依串接資料產生並保留紀錄。</div></div>
   <div class="btns"><span class="chip" style="color:#ff8b96">紅：高度風險</span><span class="chip" style="color:#ffc65c">橘：中度風險</span><span class="chip" style="color:#f7d154">黃：注意訊號</span><span class="chip" style="color:#5ee0b3">綠：相對穩定</span></div>
 </section>
 
 <!-- F 歷史紀錄 -->
 <section class="page" id="page-history">
-  <h2>歷史紀錄及預測績效 <small>示意資料</small></h2>
+  <h2>歷史紀錄及預測績效 <small>示意資料・歷史累積中</small></h2>
   <div class="grid">
     <div class="card"><div class="label">方向命中率</div><div class="big gold">68%</div></div>
     <div class="card"><div class="label">區間命中率</div><div class="big gold">58%</div></div>
@@ -178,14 +178,14 @@
 
 <!-- G 個股查詢 -->
 <section class="page" id="page-stock">
-  <h2>個股查詢 <small>示意資料・尚未串接真實行情</small></h2>
+  <h2>個股查詢 <small id="stockDateNote">官方收盤資料</small></h2>
   <div class="card">
     <div class="search-row">
       <input id="stockSearch" type="search" placeholder="輸入股號或名稱，例如 2382、廣達" aria-label="個股搜尋">
       <button class="seg on" id="stockSearchBtn">查詢</button>
     </div>
     <div id="stockResults" class="stock-list"></div>
-    <div class="note">正式版資料來源：證交所／櫃買中心／公開資訊觀測站；WantGoo、Goodinfo 僅提供外部連結，不複製其內容。</div>
+    <div class="note">資料來源：證交所／櫃買中心／公開資訊觀測站官方收盤資料；WantGoo、Goodinfo 僅提供外部連結，不複製其內容。</div>
   </div>
 
   <h2>自選清單</h2>
@@ -197,7 +197,7 @@
 
   <h2>AI 個股分析</h2>
   <div class="card" id="stockAi"></div>
-  <p class="note">AI 分析為示意評分，僅供研究參考，不是投資建議或買賣訊號；正式版將以官方資料計算並保留歷史紀錄驗證。</p>
+  <p class="note">AI 評分依官方收盤資料以公開規則計算（趨勢／籌碼／基本面／風險），僅供研究參考，不是投資建議或買賣訊號。</p>
 </section>
 </div>
 

@@ -17,7 +17,7 @@ const pages = [...html.matchAll(/id="page-([a-z]+)"/g)].map(m => m[1]);
 const nav = [...html.matchAll(/data-page="([a-z]+)"/g)].map(m => m[1]);
 assert.deepStrictEqual(pages, ['overview', 'institutional', 'futures', 'industry', 'ai', 'history', 'stock']);
 assert.deepStrictEqual(nav, pages);
-assert.ok(html.includes('示意資料'), 'demo label');
+assert.ok(html.includes('官方收盤資料'), 'official data label');
 assert.ok(html.includes('個股查詢'), 'stock module');
 assert.ok(html.includes('不是投資建議或買賣訊號'), 'ai disclaimer');
 for (const label of ['大盤總覽', '法人籌碼', '期貨監控', '產業輪動', 'AI 分析', '歷史紀錄', '個股查詢']) {

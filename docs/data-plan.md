@@ -17,3 +17,6 @@
 
 ## 個股模組資料（2026-12-20 新增）
 官方來源優先：證交所／櫃買中心每日收盤、法人買賣超、融資融券；公開資訊觀測站月營收與財報。WantGoo、Goodinfo 未經書面授權不爬取、不複製內容，網站僅放外部連結。AI 個股評分以官方資料計算，保留歷史紀錄驗證，附非投資建議聲明。
+
+## 實作狀態（2026-12-20）
+已串接：TWSE OpenAPI（MI_INDEX、STOCK_DAY_ALL、BWIBBU_ALL、MI_MARGN、t187ap03_L、t187ap05_L）、證交所法人報表（BFI82U、T86）、TPEx OpenAPI（上櫃行情、本益比、融資融券、三大法人、櫃買指數、t187ap03_O、t187ap05_O）。`scripts/fetch-official-data.mjs` 產出 `data/latest.json`（同源讀取，避免 CORS）；GitHub Actions `update-data.yml` 交易日 15:30／18:30（台灣時間）自動更新並提交。資料為收盤資料並標示日期；缺漏顯示「無資料」，不編造。尚未串接：期交所期貨／選擇權、國際指數、歷史累積與預測績效、盤中即時（需授權）。

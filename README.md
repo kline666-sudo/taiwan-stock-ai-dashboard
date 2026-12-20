@@ -7,12 +7,14 @@
 - 深藍色金融儀表板，iPhone 手機優先，支援平板與桌機（RWD）
 - 首頁（大盤總覽）＋七大功能模組頁面（含個股查詢），底部固定導覽可實際切換（hash 路由）
 - 互動：趨勢當日／近5日／近20日切換、日期選擇標籤、產業依漲跌幅／成交金額排序、歷史紀錄命中篩選
+- 個股查詢、自選清單、AI 個股分析（示意資料，WantGoo／Goodinfo 外部連結）
 - 全部使用清楚標示的**示意資料，尚未串接真實行情**，非投資建議
 - 保留 API（`src/api/`）、AI（`src/ai/`）、資料庫（`db/schema.sql`）擴充架構
 
 ## 本機執行
 ```bash
 npm start          # http://localhost:8080
+npm run fetch-data   # 抓取官方收盤資料至 data/latest.json
 npm test           # 煙霧測試
 npm run build:preview  # 產生單檔預覽 dist/preview.html
 ```
