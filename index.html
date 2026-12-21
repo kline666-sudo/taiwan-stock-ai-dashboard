@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>台灣股市 AI 智慧分析系統</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261221a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261221b">
 </head>
 <body>
 <div class="wrap">
@@ -227,7 +227,8 @@
       <div class="form-grid">
         <label>MA60 過熱門檻 %（自行設定，與單檔頁同步）<input id="psScanOverheat" type="number" step="any" placeholder="未設定"></label>
       </div>
-      <div class="btns"><button class="watch-btn big" id="psScanBtn">一鍵掃描全部自選股</button></div>
+      <div class="btns"><button class="watch-btn big" id="psScanBtn">一鍵掃描全部自選股</button><button class="watch-btn big" id="psRefreshBtn">⟳ 立即更新</button></div>
+      <div class="note" id="psRefreshStatus">官方收盤資料每日更新（非盤中即時價）；按「立即更新」會重新抓取最新資料並自動重掃全部自選股。</div>
       <div class="note">不必逐檔輸入代號：自動取得「個股查詢」自選清單全部股票（去重、增刪同步），逐檔檢查千張大戶變化、20日法人累積、MA20/MA60 與乖離，自動分成通過結構篩選／回歸觀察／拒絕配置／資料不足。收盤資料更新或自選變動時，開啟本頁自動重掃；掃描歷史保存在裝置，不覆蓋過去判斷。</div>
     </div>
     <div id="psScanSummary" style="margin-top:10px"></div>
@@ -354,10 +355,10 @@
   <button data-page="stock"><b>⌕</b>個股查詢</button>
   <button data-page="personal"><b>◆</b>個人法寶</button>
 </nav>
-<script src="assets/js/demo-data.js?v=20261221a"></script>
-<script src="assets/js/charts.js?v=20261221a"></script>
-<script src="assets/js/app.js?v=20261221a"></script>
-<script src="assets/js/personal.js?v=20261221a"></script>
-<script src="assets/js/scan.js?v=20261221a"></script>
+<script src="assets/js/demo-data.js?v=20261221b"></script>
+<script src="assets/js/charts.js?v=20261221b"></script>
+<script src="assets/js/app.js?v=20261221b"></script>
+<script src="assets/js/personal.js?v=20261221b"></script>
+<script src="assets/js/scan.js?v=20261221b"></script>
 </body>
 </html>

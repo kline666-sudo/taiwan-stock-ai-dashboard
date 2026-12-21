@@ -45,3 +45,6 @@ assert.strictEqual(scan.diffCategory('通過結構篩選', '拒絕配置'), '轉
 assert.strictEqual(scan.diffCategory('拒絕配置', '拒絕配置'), '持續弱勢');
 assert.ok(html.includes('一鍵掃描全部自選股') && html.includes('自選股掃描中心'), 'scan center UI');
 console.log('scan logic OK: 四分類/去重/差異比較');
+assert.ok(html.includes('psRefreshBtn') && html.includes('立即更新'), 'refresh button');
+assert.ok(readFileSync(join(root, 'assets/js/scan.js'), 'utf8').includes("cache: 'no-store'"), 'cache busting refresh');
+console.log('refresh button OK');

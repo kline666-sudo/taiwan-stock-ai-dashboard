@@ -117,20 +117,23 @@
     var v = el ? el.value.trim() : '';
     return v === '' ? null : Number(v);
   }
-  function loadData() {
-    if (!dataCache) {
-      dataCache = Promise.all([
-        fetch('data/latest.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-        fetch('data/series.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-        fetch('data/big-holder.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-      ]).then(function (res) {
+  var lastFetchOkAt = null;
+  function loadData(force) {
+    if (!dataCache || force) {
+      var bust = force ? ('?t=' + Date.now()) : '';
+      var grab = function (url) {
+        return fetch(url + bust, force ? { cache: 'no-store' } : undefined)
+          .then(function (r) { if (!r.ok) throw new Error(url + ' HTTP ' + r.status); return r.json(); });
+      };
+      dataCache = Promise.all([grab('data/latest.json'), grab('data/series.json'), grab('data/big-holder.json')]).then(function (res) {
         var latest = res[0], series = res[1], big = res[2];
         var byCode = {};
         ((latest && latest.stocks) || []).forEach(function (s) { byCode[s.code] = s; });
+        lastFetchOkAt = new Date().toLocaleString('zh-TW', { hour12: false });
         return { latest: latest, series: series, big: big, byCode: byCode,
           dataDate: (latest && latest.market && latest.market.date) || (series && series.dates && series.dates[series.dates.length - 1]) || '',
           generatedAt: (latest && latest.meta && latest.meta.generatedAt) || '' };
-      });
+      }).catch(function (err) { dataCache = null; throw err; });
     }
     return dataCache;
   }
@@ -231,12 +234,16 @@
       '／拒絕 ' + counts['拒絕配置'] + '／資料不足 ' + counts['資料不足'];
   }
 
-  function runScan(auto) {
+  function runScan(auto, forceRefresh) {
     if (scanning) return Promise.resolve();
     scanning = true;
     var btn = $('psScanBtn');
+    var rbtn = $('psRefreshBtn');
+    var statusEl = $('psRefreshStatus');
     if (btn) { btn.disabled = true; btn.textContent = '掃描中…'; }
-    return loadData().then(function (data) {
+    if (forceRefresh && rbtn) { rbtn.disabled = true; rbtn.textContent = '⟳ 更新中…'; }
+    if (forceRefresh && statusEl) statusEl.textContent = '更新中：重新抓取最新官方資料…';
+    return loadData(forceRefresh).then(function (data) {
       var codes = watchlist();
       var results = codes.map(function (code) { return evaluateStock(stockInput(code, data)); });
       var now = new Date();
@@ -249,17 +256,24 @@
         try { localStorage.setItem(HIST_KEY, JSON.stringify(hist)); } catch (e) {}
       }
       render(lastScan, data);
-      if (window.__toast) window.__toast('✓ 已掃描 ' + codes.length + ' 檔自選股');
-    }).catch(function () {
+      if (forceRefresh && statusEl) statusEl.textContent = '✓ 已更新：資料日期 ' + data.dataDate +
+        '（官方收盤資料，非盤中即時價），抓取時間 ' + lastFetchOkAt + '，已自動重掃 ' + codes.length + ' 檔自選股。';
+      if (window.__toast) window.__toast(forceRefresh ? '✓ 資料已更新並重掃 ' + codes.length + ' 檔' : '✓ 已掃描 ' + codes.length + ' 檔自選股');
+    }).catch(function (err) {
       var el = $('psScanResults');
-      if (el) el.innerHTML = '<div class="note">官方資料載入失敗，無法掃描；請確認網路後重試。未產生任何判斷。</div>';
+      if (forceRefresh && statusEl) statusEl.textContent = '⚠ 更新失敗（' + (err && err.message ? err.message : '網路錯誤') +
+        '），未假裝更新；上次成功抓取：' + (lastFetchOkAt || '無') + '，畫面維持上次掃描結果。';
+      else if (el) el.innerHTML = '<div class="note">官方資料載入失敗，無法掃描；請確認網路後重試。未產生任何判斷。</div>';
     }).then(function () {
       scanning = false;
       if (btn) { btn.disabled = false; btn.textContent = '一鍵掃描全部自選股'; }
+      if (rbtn) { rbtn.disabled = false; rbtn.textContent = '⟳ 立即更新'; }
     });
   }
 
   $('psScanBtn').addEventListener('click', function () { runScan(false); });
+  var refreshBtn = $('psRefreshBtn');
+  if (refreshBtn) refreshBtn.addEventListener('click', function () { runScan(false, true); });
   var oh = $('psScanOverheat');
   if (oh) {
     var main = $('psOverheat');
@@ -287,5 +301,8 @@
     var changed = codes.slice().sort().join(',') !== lastCodes;
     if (codes.length && (!lastScan || data.dataDate > lastScan.dataDate || changed)) runScan(true);
     else render(lastScan, data);
+  }).catch(function () {
+    var el = $('psRefreshStatus');
+    if (el) el.textContent = '⚠ 官方資料載入失敗；按「立即更新」重試。畫面維持上次掃描結果，未產生新判斷。';
   });
 })(typeof window !== 'undefined' ? window : this);
