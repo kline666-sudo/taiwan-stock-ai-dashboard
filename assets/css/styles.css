@@ -58,3 +58,5 @@ nav{grid-template-columns:repeat(8,1fr)}
 .result{margin-top:10px;line-height:1.75;font-size:14px}
 .result .pass{color:var(--red);font-weight:700}.result .fail{color:var(--green);font-weight:700}.result .wait{color:var(--gold2);font-weight:700}
 .branch-row{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+
+.scan-card{margin:8px 0}.scan-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pass{color:var(--red)}.fail{color:var(--green)}

@@ -81,6 +81,7 @@
       toast('✓ 已加入自選清單 ' + code);
     }
     saveWatch(); renderWatch(); renderDetail(); doSearch();
+    window.dispatchEvent(new CustomEvent('watchlist-changed'));
   }
   function stockItem(st, mode) {
     var inWatch = watch.indexOf(st.code) !== -1;

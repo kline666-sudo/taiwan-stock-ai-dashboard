@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>台灣股市 AI 智慧分析系統</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261220e">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261221a">
 </head>
 <body>
 <div class="wrap">
@@ -212,7 +212,8 @@
     <div class="note">量化分析助手：專業、中性、數據導向。資料不足一律標示「待補資料」，不推測、不將判斷描述為確定結果。所有輸入保存在這台裝置瀏覽器。</div>
   </div>
   <div class="btns" id="psTabs">
-    <button class="seg on" data-ps-tab="structure">策略E結構篩選</button>
+    <button class="seg on" data-ps-tab="scan">自選股掃描中心</button>
+    <button class="seg" data-ps-tab="structure">策略E結構篩選（單檔）</button>
     <button class="seg" data-ps-tab="preopen">盤前流動性監控</button>
     <button class="seg" data-ps-tab="report">策略診斷報告</button>
     <button class="seg" data-ps-tab="batch">分批建倉管理</button>
@@ -220,7 +221,24 @@
     <button class="seg" data-ps-tab="history">歷史績效紀錄</button>
   </div>
 
-  <div class="ps-pane" id="ps-pane-structure">
+  <div class="ps-pane" id="ps-pane-scan">
+    <div class="card">
+      <div class="label">個人法寶｜自選股掃描中心（自動讀取自選清單，批次執行策略 E）</div>
+      <div class="form-grid">
+        <label>MA60 過熱門檻 %（自行設定，與單檔頁同步）<input id="psScanOverheat" type="number" step="any" placeholder="未設定"></label>
+      </div>
+      <div class="btns"><button class="watch-btn big" id="psScanBtn">一鍵掃描全部自選股</button></div>
+      <div class="note">不必逐檔輸入代號：自動取得「個股查詢」自選清單全部股票（去重、增刪同步），逐檔檢查千張大戶變化、20日法人累積、MA20/MA60 與乖離，自動分成通過結構篩選／回歸觀察／拒絕配置／資料不足。收盤資料更新或自選變動時，開啟本頁自動重掃；掃描歷史保存在裝置，不覆蓋過去判斷。</div>
+    </div>
+    <div id="psScanSummary" style="margin-top:10px"></div>
+    <div id="psScanResults"></div>
+    <h2>每日差異比較（上次 vs 本次）</h2>
+    <div id="psScanDiff"></div>
+    <h2>掃描歷史紀錄</h2>
+    <div class="card"><div id="psScanHistory" class="result"></div></div>
+  </div>
+
+  <div class="ps-pane" id="ps-pane-structure" hidden>
     <div class="card">
       <div class="label">標的（股號或名稱）</div>
       <div class="search-row"><input id="psCode" placeholder="例如 2382 或 廣達"><button class="seg on" id="psLoad">載入官方收盤</button></div>
@@ -259,6 +277,7 @@
   </div>
 
   <div class="ps-pane" id="ps-pane-preopen" hidden>
+    <div class="card alert" id="psPreopenPassed"></div>
     <h2>08:30～08:40 匯率監控（USD/TWD）</h2>
     <div class="card"><div class="form-grid">
       <label>前日16:00基準<input id="psFxPrev" type="number" step="any"></label>
@@ -335,9 +354,10 @@
   <button data-page="stock"><b>⌕</b>個股查詢</button>
   <button data-page="personal"><b>◆</b>個人法寶</button>
 </nav>
-<script src="assets/js/demo-data.js?v=20261220e"></script>
-<script src="assets/js/charts.js?v=20261220e"></script>
-<script src="assets/js/app.js?v=20261220e"></script>
-<script src="assets/js/personal.js?v=20261220e"></script>
+<script src="assets/js/demo-data.js?v=20261221a"></script>
+<script src="assets/js/charts.js?v=20261221a"></script>
+<script src="assets/js/app.js?v=20261221a"></script>
+<script src="assets/js/personal.js?v=20261221a"></script>
+<script src="assets/js/scan.js?v=20261221a"></script>
 </body>
 </html>
