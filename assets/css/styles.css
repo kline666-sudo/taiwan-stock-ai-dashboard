@@ -60,3 +60,25 @@ nav{grid-template-columns:repeat(8,1fr)}
 .branch-row{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
 
 .scan-card{margin:8px 0}.scan-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pass{color:var(--red)}.fail{color:var(--green)}
+
+/* 改版 2026-12-24：留白骨架＋漲跌跳色＋關鍵數字加粗（紅漲綠跌保留，警示用琥珀紫） */
+:root{--bg:#F4F1EC;--bg2:#F4F1EC;--card:#FBFAF7;--card2:#FBFAF7;--line:#DDD8CF;--text:#3A4148;--muted:#7A7568;--gold:#B7791F;--gold2:#8A5A00;--red:#D92D20;--green:#0E9F6E;--gray:#8A8F98}
+body{background:var(--bg)}
+h1{font-size:clamp(30px,6vw,46px)}h1 span{color:#5F7A82}
+h2{font-size:24px}
+.card{background:var(--card);box-shadow:none;border-radius:16px}
+.big{font-size:clamp(30px,7vw,44px);font-variant-numeric:tabular-nums}
+.up,.down{font-weight:900;font-variant-numeric:tabular-nums}
+.demo{background:#FFF3D6;border:2px solid #D58800;color:#7A4A00}
+.seg{background:transparent}.seg.on{background:#5F7A82;border-color:#5F7A82;color:#fff}
+.track{background:#E9E3D8}
+.h-up2{background:#D92D20;color:#fff}.h-up1{background:#F5B5AE;color:#7A1A12}.h-dn1{background:#A9DFC6;color:#0B5C3F}.h-dn2{background:#0E9F6E;color:#fff}
+.alert{border-left:6px solid #D58800}.alert.red{border-left-color:#7C3AED}.alert.green{border-left-color:#0E9F6E}.alert.yellow{border-left-color:#D58800}
+nav{background:rgba(244,241,236,.92)}nav button.on{color:#24414A;background:#DCE9EC}
+input[type=date],.search-row input,.form-grid input,.form-grid select,.wide textarea{background:#FBFAF7}
+.stock-item{background:#FBFAF7}
+.stock-item .up,.stock-item .down{font-size:1.15rem}
+.watch-btn{background:#5F7A82;color:#fff}.watch-btn.on{background:#DCE9EC;color:#24414A;border-color:#5F7A82}
+.link-btn{border-color:#5F7A82;color:#24414A}
+#toast{background:#3A4148;color:#FBFAF7}
+.result .pass{color:#D92D20}.result .wait{color:#7C3AED}
