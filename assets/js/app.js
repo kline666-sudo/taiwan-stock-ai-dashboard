@@ -175,7 +175,7 @@
   var searchInput = document.getElementById('stockSearch');
   if (searchBtn) searchBtn.addEventListener('click', doSearch);
   if (searchInput) searchInput.addEventListener('input', doSearch);
-  renderResults(stocks);
+  doSearch();
   renderWatch();
   renderDetail();
 
