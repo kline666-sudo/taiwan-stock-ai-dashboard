@@ -166,7 +166,7 @@
 
   function doSearch() {
     var q = (document.getElementById('stockSearch').value || '').trim();
-    if (!q) { renderResults(stocks.slice().sort(function(a,b){return (b.amount||0)-(a.amount||0);}).slice(0,20)); return; }
+    if (!q) { var DEF=["00406A", "0050", "1303", "2382", "2723", "5347", "6703", "2308", "5904", "6274"]; renderResults(DEF.map(function(c){return stocks.filter(function(s){return s.code===c;})[0];}).filter(Boolean)); return; }
     renderResults(stocks.filter(function (st) {
       return st.code.indexOf(q) !== -1 || st.name.indexOf(q) !== -1;
     }).slice(0, 30));
