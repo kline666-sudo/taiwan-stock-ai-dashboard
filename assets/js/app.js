@@ -1,14 +1,17 @@
 // 導覽與互動：底部導覽切換六大模組、hash 路由、趨勢區間、日期標籤、產業排序、歷史篩選。
 (function () {
-  var pages = ['overview', 'institutional', 'futures', 'industry', 'ai', 'history', 'stock', 'personal'];
+  var groups = {overview:['overview'],market:['institutional','industry','ai'],stock:['stock'],audit:['audit'],personal:['personal'],data:['history','futures']};
+  var legacy = {institutional:'market',industry:'market',ai:'market',history:'data',futures:'data'};
 
   function showPage(name, pushHash) {
-    if (pages.indexOf(name) === -1) name = 'overview';
+    if (legacy[name]) name = legacy[name];
+    if (!groups[name]) name = 'overview';
+    var navName = name === 'audit' ? 'stock' : name;
     document.querySelectorAll('nav button').forEach(function (b) {
-      b.classList.toggle('on', b.dataset.page === name);
+      b.classList.toggle('on', b.dataset.page === navName);
     });
     document.querySelectorAll('.page').forEach(function (p) {
-      p.classList.toggle('active', p.id === 'page-' + name);
+      p.classList.toggle('active', groups[name].indexOf(p.id.replace('page-','')) !== -1);
     });
     if (pushHash && location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
     window.scrollTo({ top: 0, behavior: 'smooth' });

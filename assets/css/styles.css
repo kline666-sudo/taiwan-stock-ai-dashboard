@@ -82,3 +82,16 @@ input[type=date],.search-row input,.form-grid input,.form-grid select,.wide text
 .link-btn{border-color:#5F7A82;color:#24414A}
 #toast{background:#3A4148;color:#FBFAF7}
 .result .pass{color:#D92D20}.result .wait{color:#7C3AED}
+
+/* 2026-12-24 改版：留白骨架＋莫蘭迪＋異常跳色（紅漲綠跌保留飽和） */
+:root{--bg:#F4F1EC;--bg2:#EFEAE2;--card:#FBFAF7;--card2:#FFFFFF;--line:#DDD8CF;--text:#3A4148;--muted:#7A7568;--gold:#8A6D3B;--gold2:#8A6D3B;--red:#D92B3A;--green:#0E9F6E;--gray:#8A8F98}
+body{background:var(--bg)}
+.card{background:var(--card);box-shadow:none}
+.demo{background:#FFF3D6;border:2px solid #D58800;color:#7A4A00}
+.seg{background:#fff}.seg.on{background:#1F4D3A;border-color:#1F4D3A;color:#fff}
+.track{background:#E8E2D6}
+nav{background:rgba(251,250,247,.94)!important;border-top:1px solid var(--line)}
+nav button{color:var(--muted)}nav button.on{color:#1F4D3A;font-weight:900}
+.wa-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.wa-high{border:3px solid #1F4D3A}.wa-low{border:3px solid #7C3AED;background:#F3EFFF}
+.wa-code{font-size:1.3rem;font-weight:900;letter-spacing:.04em}

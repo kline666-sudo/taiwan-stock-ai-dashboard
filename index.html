@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>台灣股市 AI 智慧分析系統</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261221b">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261224c">
 </head>
 <body>
 <div class="wrap">
@@ -189,6 +189,7 @@
   </div>
 
   <h2>自選清單</h2>
+  <div class="btns"><a href="#audit"><button class="seg on">自選股深度體檢 →</button></a></div>
   <div class="card"><div id="watchlist" class="stock-list"></div>
   <div class="note">點股票列右邊的「＋ 加入自選」即可加入；清單保存在這台裝置的瀏覽器，下次打開還在。</div></div>
 
@@ -342,23 +343,26 @@
     <div class="card"><div class="label">歷史診斷紀錄</div><div id="psHistory" class="result"></div></div>
   </div>
 </section>
+<section class="page" id="page-audit">
+  <h2>自選股深度體檢 <small>殖利率／營收／獲利／題材</small></h2>
+  <div class="note">資料契約：data/watchlist-audit.json（Action 產出、前端只讀）。本機臨時新增標記 LOCAL ONLY。殖利率 ≥5% 高息強調、&lt;2% 琥珀警示。僅供研究參考，不是投資建議。</div>
+  <div class="grid4" id="waSummary"></div>
+  <div id="waList"></div>
+</section>
 </div>
-
 <div id="toast" role="status" aria-live="polite"></div>
 <nav aria-label="主要導覽">
-  <button class="on" data-page="overview"><b>⌂</b>大盤總覽</button>
-  <button data-page="institutional"><b>◉</b>法人籌碼</button>
-  <button data-page="futures"><b>◎</b>期貨監控</button>
-  <button data-page="industry"><b>▦</b>產業輪動</button>
-  <button data-page="ai"><b>✦</b>AI 分析</button>
-  <button data-page="history"><b>↺</b>歷史紀錄</button>
-  <button data-page="stock"><b>⌕</b>個股查詢</button>
-  <button data-page="personal"><b>◆</b>個人法寶</button>
+  <button class="on" data-page="overview"><b>⌂</b>總覽</button>
+  <button data-page="market"><b>◉</b>市場</button>
+  <button data-page="stock"><b>⌕</b>個股</button>
+  <button data-page="personal"><b>◆</b>法寶</button>
+  <button data-page="data"><b>↺</b>資料</button>
 </nav>
-<script src="assets/js/demo-data.js?v=20261221b"></script>
-<script src="assets/js/charts.js?v=20261221b"></script>
-<script src="assets/js/app.js?v=20261221b"></script>
-<script src="assets/js/personal.js?v=20261221b"></script>
-<script src="assets/js/scan.js?v=20261221b"></script>
+<script src="assets/js/demo-data.js?v=20261224c"></script>
+<script src="assets/js/charts.js?v=20261224c"></script>
+<script src="assets/js/app.js?v=20261224c"></script>
+<script src="assets/js/personal.js?v=20261224c"></script>
+<script src="assets/js/scan.js?v=20261224c"></script>
+<script src="assets/js/audit.js?v=20261224c"></script>
 </body>
 </html>
